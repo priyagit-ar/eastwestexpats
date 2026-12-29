@@ -1,4 +1,4 @@
-// "New to the Netherlands" page: quiz, checklist, flip cards, survival Dutch.
+// "New to the Netherlands" page: quiz, checklist, survival Dutch.
 {
   const PAGE_URL = 'https://priyagit-ar.github.io/eastwestexpats/welcome.html';
   const store = {
@@ -152,36 +152,6 @@
       update();
     });
     update();
-  }
-
-  /* ---------- Flip cards ---------- */
-  const CARDS = [
-    { t: 'Getting around', k: 'Autorickshaws, buses and a lot of horns.', n: 'Bikes everywhere. Stay off the red bike path (fietspad) when you walk, and use your bell, not your voice.' },
-    { t: 'Dinner time', k: 'Dinner at 9 or later, and nobody minds.', n: 'Dinner around 6pm. Invite friends for 8 and they may have eaten already.' },
-    { t: 'Birthdays', k: 'Payasam, sweets and a call from every relative.', n: 'You congratulate everyone in the room, not just the birthday person: "Gefeliciteerd!"' },
-    { t: 'Festivals', k: 'Onam sadhya, Vishu kani, Christmas stars.', n: "King's Day turns the whole country orange in April, and Sinterklaas brings gifts on 5 December." },
-    { t: 'Rain', k: 'Monsoon arrives, and you know it is coming.', n: 'Drizzle can come on any day of the year. Pack a rain jacket, not an umbrella: the wind wins.' },
-    { t: 'Saying what you mean', k: 'A polite "we will see" can mean no.', n: 'People are direct. A clear "no" is not rude, it is just honest.' },
-    { t: 'Making plans', k: 'Drop in any time, there is always food.', n: '"Let me check my agenda." Visits are often planned weeks ahead, even with family.' },
-    { t: 'Lunch', k: 'Rice, curry, thoran and pickle.', n: 'A cheese sandwich (boterham) and a glass of milk. Bring your lunchbox to work.' }
-  ];
-  const flips = document.querySelector('[data-flips]');
-  if (flips) {
-    flips.innerHTML = CARDS.map((c, n) => `
-      <button type="button" class="flip" aria-pressed="false" aria-label="${esc(c.t)}: show the Dutch side">
-        <span class="flip-in">
-          <span class="face front"><span class="tag k">In Kerala</span><b>${esc(c.t)}</b><span>${esc(c.k)}</span><span class="hint">Tap to see the Netherlands</span></span>
-          <span class="face back"><span class="tag n">In the Netherlands</span><b>${esc(c.t)}</b><span>${esc(c.n)}</span></span>
-        </span>
-      </button>`).join('');
-    flips.addEventListener('click', e => {
-      const card = e.target.closest('.flip');
-      if (!card) return;
-      const on = card.getAttribute('aria-pressed') !== 'true';
-      card.setAttribute('aria-pressed', on);
-      const title = card.querySelector('b').textContent;
-      card.setAttribute('aria-label', `${title}: ${on ? 'show the Kerala side' : 'show the Dutch side'}`);
-    });
   }
 
   /* ---------- Survival Dutch (text only) ---------- */

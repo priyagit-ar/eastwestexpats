@@ -177,6 +177,6 @@ print("built privacy.html and 404.html")
 
 scene_html = re.search(r'<div class="scene" aria-hidden="true">.*?</svg>\n    </div>\n', home, re.S).group(0)
 root_page("welcome.html", "New to the Netherlands? Quiz, checklist and survival Dutch | East West Expat Services",
-  "Are you ready for Dutch life? Take the 10-question quiz, tick off your first month checklist, compare Kerala with the Netherlands and learn survival Dutch.",
+  "Are you ready for Dutch life? Take the 10-question quiz, tick off your first month checklist and learn survival Dutch.",
   open(os.path.join(ROOT, "tools", "welcome_body.html"), encoding="utf-8").read().replace("<!--SCENE-->", scene_html))
 print("built welcome.html")
