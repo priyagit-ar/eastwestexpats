@@ -1,0 +1,85 @@
+<main id="main" class="welcome">
+  <div class="w-hero">
+    <div class="wrap">
+      <h1>New to the Netherlands?</h1>
+      <p class="lede">Test what you know, tick off your first month, compare Kerala with your new home, and learn the Dutch words you'll hear on day one.</p>
+      <nav class="w-jump" aria-label="On this page">
+        <a href="#quiz">Quiz</a>
+        <a href="#checklist">First month checklist</a>
+        <a href="#compare">Kerala vs Netherlands</a>
+        <a href="#dutch">Survival Dutch</a>
+      </nav>
+    </div>
+    <!--SCENE-->
+  </div>
+
+  <section id="quiz" class="w-sec">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Are you ready for Dutch life?</h2>
+        <p>Ten quick questions. See how you score, then share it with your WhatsApp group.</p>
+      </div>
+      <div class="quiz" data-quiz>
+        <noscript><p>The quiz needs JavaScript. The checklist below works without it.</p></noscript>
+      </div>
+      <p class="sources">Facts checked against government.nl, inburgeren.nl, the Netherlands Institute for Transport Policy Analysis (KiM) and 9292.nl, December 2026. Rules can change, so check your own situation with us or the official source.</p>
+    </div>
+  </section>
+
+  <section id="checklist" class="w-sec alt">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Your first month checklist</h2>
+        <p>Tick things off as you go. Your progress is saved on this device only.</p>
+      </div>
+      <div class="check">
+        <div class="meter" aria-hidden="true"><span></span></div>
+        <p class="meter-label" aria-live="polite">0 of 12 done</p>
+        <ul class="tasks">
+          <li><label><input type="checkbox" id="t-register"><span><b>Register at your municipality (gemeente)</b> Within 5 days of arriving, in person, with your whole family. Book the appointment early.</span></label></li>
+          <li><label><input type="checkbox" id="t-bsn"><span><b>Receive your BSN</b> Your citizen service number. You need it for work, a bank account, health insurance and the GP.</span></label></li>
+          <li><label><input type="checkbox" id="t-digid"><span><b>Apply for DigiD</b> Your login for government websites, on digid.nl. You need your BSN, a phone for SMS and an email address.</span></label></li>
+          <li><label><input type="checkbox" id="t-bank"><span><b>Open a Dutch bank account</b> Bring your passport, BSN and proof of address.</span></label></li>
+          <li><label><input type="checkbox" id="t-health"><span><b>Take out Dutch basic health insurance</b> No later than 4 months after arriving, even if you have insurance at home.</span></label></li>
+          <li><label><input type="checkbox" id="t-gp"><span><b>Register with a GP (huisarts)</b> Your first stop for medical care. Choose one close to home before you need one.</span></label></li>
+          <li><label><input type="checkbox" id="t-transport"><span><b>Sort out public transport</b> Tap your contactless bank card to check in and out, or get an OV-chipkaart. Always check out with the same card.</span></label></li>
+          <li><label><input type="checkbox" id="t-school"><span><b>Arrange school or day care</b> Waiting lists for crèche and after-school care can be long, so start early.</span></label></li>
+          <li><label><input type="checkbox" id="t-inburgering"><span><b>Check if civic integration (inburgering) applies</b> If it does, you'll get a letter from DUO. Many people follow the B1 route, with up to 3 years to finish.</span></label></li>
+          <li><label><input type="checkbox" id="t-tax"><span><b>Ask about your tax situation</b> Highly skilled migrants may qualify for the 30% ruling. Ask your employer, or ask us.</span></label></li>
+          <li><label><input type="checkbox" id="t-bike"><span><b>Get a bike, with working lights</b> You'll use it more than you think.</span></label></li>
+          <li><label><input type="checkbox" id="t-neighbours"><span><b>Say hello to your neighbours</b> A small chat goes a long way in a Dutch street.</span></label></li>
+        </ul>
+        <div class="check-actions">
+          <button type="button" class="btn btn-ghost" data-reset>Clear my ticks</button>
+          <a class="btn btn-wa" href="https://wa.me/31614793121?text=Hi%20Jeena%2C%20I%27m%20working%20through%20my%20first%20month%20checklist%20and%20need%20help%20with%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Get help with a step</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="w-sec">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Kerala vs the Netherlands</h2>
+        <p>Tap a card to flip it.</p>
+      </div>
+      <div class="flips" data-flips></div>
+    </div>
+  </section>
+
+  <section id="dutch" class="w-sec alt">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Survival Dutch</h2>
+        <p>Twelve words and phrases you'll hear in your first week. Press play to hear them.</p>
+      </div>
+      <ul class="phrases" data-phrases></ul>
+      <p class="sources" data-voice-note hidden>Your browser has no Dutch voice installed, so the play buttons are off. The pronunciation guide still works.</p>
+      <div class="phr-cta">
+        <p>Ready for more than twelve words? We help with Dutch lessons, inburgering and exam preparation.</p>
+        <a class="btn btn-ghost" href="./#services">See Dutch classes and inburgering</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/welcome.js" defer></script>

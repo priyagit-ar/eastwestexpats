@@ -18,7 +18,7 @@ def localize(fragment, P="../", blog_href="./"):
     """Point in-page links at the home page from a page outside the root index."""
     pre = P or "./"
     f = fragment.replace('href="#top"', f'href="{pre}"').replace('href="#', f'href="{pre}#').replace('src="assets/', f'src="{P}assets/')
-    f = f.replace('href="blog/"', f'href="{blog_href}"').replace('href="privacy.html"', f'href="{P}privacy.html"')
+    f = f.replace('href="blog/"', f'href="{blog_href}"').replace('href="privacy.html"', f'href="{P}privacy.html"').replace('href="welcome.html"', f'href="{P}welcome.html"')
     f = f.replace(f'<use href="{pre}#', '<use href="#')
     return f
 
@@ -174,3 +174,9 @@ root_page("404.html", "Page not found | East West Expat Services", "This page co
 </main>
 """, base_tag=True)
 print("built privacy.html and 404.html")
+
+scene_html = re.search(r'<div class="scene" aria-hidden="true">.*?</svg>\n    </div>\n', home, re.S).group(0)
+root_page("welcome.html", "New to the Netherlands? Quiz, checklist and survival Dutch | East West Expat Services",
+  "Are you ready for Dutch life? Take the 10-question quiz, tick off your first month checklist, compare Kerala with the Netherlands and learn survival Dutch.",
+  open(os.path.join(ROOT, "tools", "welcome_body.html"), encoding="utf-8").read().replace("<!--SCENE-->", scene_html))
+print("built welcome.html")
