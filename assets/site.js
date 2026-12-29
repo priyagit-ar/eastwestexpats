@@ -9,42 +9,20 @@
     matchMedia('(min-width: 901px)').addEventListener('change', e => e.matches && set(false));
   }
 }
-// Entrance and scroll motion. Content is fully visible without this file.
+// The floating WhatsApp button steps aside while the hero's own WhatsApp button is on screen
 {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce && 'IntersectionObserver' in window) {
+  const float = document.querySelector('.wa-float'), actions = document.querySelector('.hero .actions');
+  if (float && actions && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => float.classList.toggle('away', e.isIntersecting)).observe(actions);
+  }
+}
+// Opening motion on the home page: headline rises, shutters open. Content is fully visible without this file.
+{
+  const h1 = document.querySelector('.hero h1');
+  if (h1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const text = h1.textContent.trim();
+    h1.setAttribute('aria-label', text);
+    h1.innerHTML = text.split(/\s+/).map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ');
     document.documentElement.classList.add('motion');
-
-    // Headline: rise word by word
-    const h1 = document.querySelector('.hero h1');
-    if (h1) {
-      const words = h1.textContent.trim().split(/\s+/);
-      h1.setAttribute('aria-label', h1.textContent.trim());
-      h1.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(' ');
-    }
-
-    // Things that slide in as they scroll into view, staggered inside each group
-    const groups = [
-      ['.about img, .about .copy > *'],
-      ['.services .intro > *'],
-      ['.group'],
-      ['.stories .intro > *, .quotes figure'],
-      ['.process .intro > *, .steps li, .steps-wrap img'],
-      ['.contact .intro > *, .card'],
-      ['.posts > a']
-    ];
-    for (const [sel] of groups) {
-      document.querySelectorAll(sel).forEach((el, i) => {
-        el.classList.add('reveal');
-        el.style.setProperty('--d', i % 6);
-      });
-    }
-
-    const io = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    document.querySelectorAll('.reveal, .oars').forEach(el => io.observe(el));
   }
 }

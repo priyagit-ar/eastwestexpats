@@ -10,9 +10,11 @@ home = open(SITE + "index.html", encoding="utf-8").read()
 
 sprite = re.search(r'<svg width="0" height="0".*?</svg>\n', home, re.S).group(0)
 header = re.search(r'<header class="top">.*?</header>\n', home, re.S).group(0)
-footer = re.search(r'<div class="oars" aria-hidden="true">(?:<span></span>){5}</div>\n<footer>.*?</footer>\n', home, re.S).group(0)
+footer = re.search(r'<div class="dusk" aria-hidden="true"></div>\n<footer>.*?</footer>\n', home, re.S).group(0)
 wa_float = re.search(r'<a class="wa-float".*?</a>\n', home, re.S).group(0)
 wa_url = re.search(r'href="(https://wa\.me/[^"]+)"', home).group(1)
+
+BASE = "https://priyagit-ar.github.io/eastwestexpats/"
 
 def localize(fragment, P="../", blog_href="./"):
     """Point in-page links at the home page from a page outside the root index."""
@@ -29,7 +31,8 @@ def nice_date(iso):
     y, m, d = iso[:10].split("-")
     return f"{int(d)} {MONTHS[int(m)-1]} {y}"
 
-def head(title, desc, image, P="../", extra=""):
+def head(title, desc, image, P="../", extra="", url=""):
+    """image and url are paths from the site root; shared links need full addresses."""
     return f"""<!DOCTYPE html>
 <html lang="en" class="nojs">
 <head>
@@ -39,7 +42,10 @@ def head(title, desc, image, P="../", extra=""):
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="{image}">
+<meta property="og:image" content="{BASE}{image}">
+<meta property="og:url" content="{BASE}{url}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{BASE}{url}">
 <meta name="theme-color" content="#1E3F8F">
 <link rel="icon" type="image/png" href="{P}assets/favicon.png">
 <link rel="stylesheet" href="{P}assets/site.css">
@@ -107,24 +113,27 @@ for slug, p in order:
   </div>
 </main>
 """
-    page = head(f'{p["title"]} | East West Expat Services', summary(p["blocks"]), f"../assets/blog/{slug}.jpg") + body + tail()
+    page = head(f'{p["title"]} | East West Expat Services', summary(p["blocks"]), f"assets/blog/{slug}.jpg", url=f"blog/{slug}.html") + body + tail()
     open(f"{SITE}blog/{slug}.html", "w", encoding="utf-8").write(page)
 
 cards = "\n".join(
     f"""      <a href="{slug}.html">
         <img src="../assets/blog/{slug}.jpg" alt="" width="1200" height="686" loading="lazy">
-        <h3>{html.escape(p["title"])}</h3>
+        <h2>{html.escape(p["title"])}</h2>
         <p>{html.escape(summary(p["blocks"]))}</p>
         <p class="meta">{nice_date(p["date"])}, {max(1, round(words(p["blocks"]) / 220))} min read</p>
       </a>""" for slug, p in order)
 
-index = head("Blog | East West Expat Services", "Practical tips for Indian expats settling in the Netherlands: housing, paperwork and daily life.", "../assets/social-card.jpg") + f"""<main id="main">
+index = head("Blog | East West Expat Services", "Practical tips for Indian expats settling in the Netherlands: housing, paperwork and daily life.", "assets/social-card.jpg", url="blog/") + f"""<main id="main">
+  <div class="blog-top">
+    <div class="wrap">
+      <h1>Blog</h1>
+      <p>Practical tips for settling in the Netherlands, from housing to paperwork to everyday life.</p>
+    </div>
+  </div>
+  <div class="tiles" aria-hidden="true"></div>
   <section>
     <div class="wrap">
-      <div class="intro">
-        <h2>Blog</h2>
-        <p>Practical tips for settling in the Netherlands, from housing to paperwork to everyday life.</p>
-      </div>
       <div class="posts">
 {cards}
       </div>
@@ -136,12 +145,11 @@ open(f"{SITE}blog/index.html", "w", encoding="utf-8").write(index)
 print("built", len(order), "posts")
 
 # ---------- Root-level simple pages ----------
-BASE = "https://priyagit-ar.github.io/eastwestexpats/"
-def root_page(fname, title, desc, body, base_tag=False):
+def root_page(fname, title, desc, body, base_tag=False, image="assets/social-card.jpg"):
     P = ""
     hdr = localize(header, P="", blog_href="blog/")
     ftr = localize(footer, P="", blog_href="blog/")
-    h = head(title, desc, BASE + "assets/social-card.jpg", P="").replace(header_b, hdr)
+    h = head(title, desc, image, P="", url=fname).replace(header_b, hdr)
     if base_tag:
         h = h.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<base href="{BASE}">', 1)
     open(SITE + fname, "w", encoding="utf-8").write(h + body + tail(P="", footer=ftr))
@@ -165,6 +173,7 @@ root_page("privacy.html", "Privacy and accessibility | East West Expat Services"
 """)
 
 root_page("404.html", "Page not found | East West Expat Services", "This page could not be found.", """<main id="main" class="notfound">
+  <img class="lost" src="assets/art/boat.svg" alt="" width="306" height="94">
   <h1>This page doesn't exist</h1>
   <p>It may have moved when we updated our website. Everything is still here on the home page.</p>
   <div class="actions">
@@ -175,8 +184,7 @@ root_page("404.html", "Page not found | East West Expat Services", "This page co
 """, base_tag=True)
 print("built privacy.html and 404.html")
 
-scene_html = re.search(r'<div class="scene" aria-hidden="true">.*?</svg>\n    </div>\n', home, re.S).group(0)
 root_page("welcome.html", "New to the Netherlands? Quiz, checklist and survival Dutch | East West Expat Services",
   "Are you ready for Dutch life? Take the 10-question quiz, tick off your first month checklist and learn survival Dutch.",
-  open(os.path.join(ROOT, "tools", "welcome_body.html"), encoding="utf-8").read().replace("<!--SCENE-->", scene_html))
+  open(os.path.join(ROOT, "tools", "welcome_body.html"), encoding="utf-8").read(), image="assets/social-quiz.jpg")
 print("built welcome.html")
