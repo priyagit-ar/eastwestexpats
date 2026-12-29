@@ -9,34 +9,34 @@
 
   /* ---------- Quiz ---------- */
   const QUESTIONS = [
-    { tile: 'hall', q: "You've just arrived and will stay longer than 4 months. When must you register with your municipality?",
+    { q: "You've just arrived and will stay longer than 4 months. When must you register with your municipality?",
       a: ['Within 5 days', 'Within 1 month', 'Within 4 months'], c: 0,
       why: 'You register in person within 5 days of arriving, together with your partner and children. That is when you get your BSN.' },
-    { tile: 'card', q: 'What is a BSN?',
+    { q: 'What is a BSN?',
       a: ['Your citizen service number', 'A Dutch bank account number', 'A bus and train pass'], c: 0,
       why: 'The BSN (burgerservicenummer) is your personal number for the government, healthcare, your bank and your employer.' },
-    { tile: 'umbrella', q: 'How long do you have to take out Dutch basic health insurance?',
+    { q: 'How long do you have to take out Dutch basic health insurance?',
       a: ['2 weeks', '4 months', '1 year'], c: 1,
       why: 'No later than 4 months after arriving, even if you already have health insurance in India.' },
-    { tile: 'steth', q: 'You feel unwell and it is not an emergency. Who do you usually see first?',
+    { q: 'You feel unwell and it is not an emergency. Who do you usually see first?',
       a: ['The hospital', 'Your GP (huisarts)', 'Any pharmacist'], c: 1,
       why: 'The GP is your first stop and refers you to a specialist when needed. GP visits also do not count towards your yearly own risk (eigen risico).' },
-    { tile: 'tram', q: 'How can you pay for the train, tram or bus?',
+    { q: 'How can you pay for the train, tram or bus?',
       a: ['Only with cash on board', 'Tap your contactless bank card to check in and out', 'Only with a monthly pass'], c: 1,
       why: 'Since June 2023 you can check in and out on all Dutch public transport with a contactless debit or credit card, or your phone. Check out with the same card.' },
-    { tile: 'phone', q: 'What is DigiD?',
+    { q: 'What is DigiD?',
       a: ['Your login for government websites', 'A Dutch driving licence', 'A discount card for supermarkets'], c: 0,
       why: 'DigiD is your digital ID for the tax office, your municipality and many healthcare sites. To apply you need a BSN, a phone for SMS and an email address.' },
-    { tile: 'bike', q: 'Roughly how many bicycles are there per person in the Netherlands?',
+    { q: 'Roughly how many bicycles are there per person in the Netherlands?',
       a: ['About 0.5', 'About 1.3', 'About 3'], c: 1,
       why: 'There are about 1.3 bicycles for every person. Many families have a city bike, a work bike and a spare.' },
-    { tile: 'tea', q: 'A Dutch friend says your new home is "gezellig". What do they mean?',
+    { q: 'A Dutch friend says your new home is "gezellig". What do they mean?',
       a: ['It is too small', 'It feels cosy and pleasant', 'It is very expensive'], c: 1,
       why: 'Gezellig is one of the most loved Dutch words: cosy, warm, a good atmosphere. It is a real compliment.' },
-    { tile: 'siren', q: 'What number do you call in an emergency?',
+    { q: 'What number do you call in an emergency?',
       a: ['100', '112', '911'], c: 1,
       why: '112 is the emergency number for police, ambulance and fire across the Netherlands and the rest of the EU.' },
-    { tile: 'book', q: 'On the B1 civic integration route, how long do you have to reach B1 Dutch?',
+    { q: 'On the B1 civic integration route, how long do you have to reach B1 Dutch?',
       a: ['1 year', 'Up to 3 years', '10 years'], c: 1,
       why: 'Newcomers on the B1 route aim to reach B1 Dutch within a maximum of 3 years. Not everyone has to integrate, so check your letter from DUO.' }
   ];
@@ -48,46 +48,26 @@
 
   const quiz = document.querySelector('[data-quiz]');
   if (quiz) {
-    let i = 0, score = 0, answered = false, started = false;
-    const wall = document.querySelector('[data-wall]'), slots = wall.querySelector('ol');
-    const tileImg = t => `<img src="assets/art/tile-${t}.svg" alt="" width="120" height="120">`;
-    const deco = t => `<li class="deco" aria-hidden="true">${tileImg(t)}</li>`;
-    const clearWall = () => { slots.innerHTML = QUESTIONS.map((_, k) => `<li><span class="sr">Question ${k + 1}</span></li>`).join('') + deco('palm') + deco('tulip'); };
-    wall.hidden = false;
-    clearWall();
+    let i = 0, score = 0, answered = false;
     const render = () => {
       if (i >= QUESTIONS.length) return renderResult();
       const item = QUESTIONS[i];
       answered = false;
       quiz.innerHTML = `
-        <div class="q-set" role="group" aria-labelledby="q-title">
-          <div class="q-head">
-            <div>
-              <p class="q-count">Question ${i + 1} of ${QUESTIONS.length}</p>
-              <h3 class="q-q" id="q-title" tabindex="-1">${esc(item.q)}</h3>
-            </div>
-            ${tileImg(item.tile)}
-          </div>
+        <div class="q-top"><span class="q-count">Question ${i + 1} of ${QUESTIONS.length}</span>
+          <span class="q-bar" aria-hidden="true"><span style="width:${(i / QUESTIONS.length) * 100}%"></span></span></div>
+        <fieldset class="q-set">
+          <legend class="q-q" tabindex="-1">${esc(item.q)}</legend>
           <div class="q-opts">${item.a.map((t, k) => `<button type="button" class="q-opt" data-k="${k}">${esc(t)}</button>`).join('')}</div>
-        </div>
+        </fieldset>
         <div class="q-feedback" aria-live="polite"></div>`;
-      [...slots.children].forEach((li, k) => li.classList.toggle('now', k === i));
-      if (started) quiz.querySelector('.q-q').focus({ preventScroll: true });
-      started = true;
-    };
-    // On a phone the next question starts above the button you just tapped
-    const keepInView = () => {
-      const target = i >= QUESTIONS.length ? quiz.closest('.quiz-row') : quiz;
-      if (target.getBoundingClientRect().top < 72) target.scrollIntoView();
+      quiz.querySelector('.q-q').focus({ preventScroll: true });
     };
     const choose = k => {
       if (answered) return;
       answered = true;
       const item = QUESTIONS[i], right = k === item.c;
       if (right) score++;
-      const slot = slots.children[i];
-      slot.className = right ? 'set' : 'miss';
-      slot.innerHTML = tileImg(item.tile) + `<span class="sr">Question ${i + 1}: ${right ? 'tile won' : 'missed'}</span>`;
       quiz.querySelectorAll('.q-opt').forEach(b => {
         const n = +b.dataset.k;
         b.disabled = true;
@@ -124,8 +104,8 @@
     quiz.addEventListener('click', e => {
       const opt = e.target.closest('.q-opt');
       if (opt) return choose(+opt.dataset.k);
-      if (e.target.closest('.q-next')) { i++; render(); keepInView(); return; }
-      if (e.target.closest('.q-again')) { i = 0; score = 0; clearWall(); render(); keepInView(); }
+      if (e.target.closest('.q-next')) { i++; render(); return; }
+      if (e.target.closest('.q-again')) { i = 0; score = 0; render(); }
     });
     render();
   }
@@ -151,10 +131,10 @@
   if (tasks.length) {
     const KEY = 'ewes-checklist';
     const saved = store.get(KEY) || {};
-    const meter = document.querySelector('.meter'), label = document.querySelector('.meter-label');
+    const bar = document.querySelector('.meter span'), label = document.querySelector('.meter-label');
     const update = () => {
       const done = tasks.filter(t => t.checked).length;
-      meter.style.setProperty('--p', done / tasks.length);
+      bar.style.width = `${(done / tasks.length) * 100}%`;
       label.textContent = done === tasks.length ? `All ${tasks.length} done. Welkom in Nederland!` : `${done} of ${tasks.length} done`;
     };
     tasks.forEach(t => {
