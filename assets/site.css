@@ -359,19 +359,10 @@
   .flip[aria-pressed="true"]:hover .flip-in{transform:rotateY(172deg)}
 
   .phrases{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .phrases li{display:grid;grid-template-columns:52px 1fr;column-gap:16px;align-items:center;background:#fff;border-radius:14px;padding:14px 18px}
-  .say{grid-row:1 / span 3;grid-column:1;width:48px;height:48px;border-radius:50%;border:0;background:var(--magenta);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
-  .say svg{width:22px;height:22px;margin-left:3px}
-  .say:hover{transform:scale(1.08)}
-  .say.playing{animation:pulse 1s ease-in-out infinite}
-  @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(216,27,120,.18)}}
-  .no-voice .say{display:none}
-  .no-voice li{grid-template-columns:1fr}
+  .phrases li{display:grid;gap:2px;background:#fff;border-radius:14px;padding:14px 18px}
   .nl{font:800 1.2rem "Red Hat Display",sans-serif;color:var(--ink)}
   .say-it{color:var(--muted);font-size:.95rem}
-  .nl,.say-it,.en{grid-column:2}
   .en{color:var(--text);font-size:.98rem}
-  .no-voice .nl,.no-voice .say-it,.no-voice .en{grid-column:1}
   .phr-cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
   .phr-cta p{margin:0;font-size:1.1rem;max-width:52ch}
 

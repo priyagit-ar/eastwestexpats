@@ -184,7 +184,7 @@
     });
   }
 
-  /* ---------- Survival Dutch ---------- */
+  /* ---------- Survival Dutch (text only) ---------- */
   const PHRASES = [
     ['Hallo', 'HAH-loh', 'Hello'],
     ['Goedemorgen', 'KHOO-duh-mor-khun', 'Good morning'],
@@ -192,7 +192,7 @@
     ['Alsjeblieft', 'AHL-shuh-bleeft', 'Please, or here you go'],
     ['Spreekt u Engels?', 'SPRAYKT oo ENG-uls', 'Do you speak English?'],
     ['Ik begrijp het niet', 'ik buh-KHRAIP ut neet', "I don't understand"],
-    ['Hoeveel kost dit?', 'HOO-vayl kost dit', 'How much is this?'],
+    ['Hoeveel kost dit?', 'HOO-fayl kost dit', 'How much is this?'],
     ['Waar is het station?', 'vahr is ut stah-SHON', 'Where is the station?'],
     ['Gezellig!', 'khuh-ZEL-ikh', 'Cosy, nice, a good atmosphere'],
     ['Lekker', 'LEK-ker', 'Tasty, or nice'],
@@ -201,42 +201,11 @@
   ];
   const list = document.querySelector('[data-phrases]');
   if (list) {
-    const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
-    let voice = null;
-    const pickVoice = () => {
-      if (!synth) return;
-      voice = synth.getVoices().find(v => /^nl(-|_|$)/i.test(v.lang)) || null;
-      list.classList.toggle('no-voice', !voice);
-      const note = document.querySelector('[data-voice-note]');
-      if (note) note.hidden = !!voice;
-    };
-    list.innerHTML = PHRASES.map(([nl, say, en], n) => `
+    list.innerHTML = PHRASES.map(([nl, say, en]) => `
       <li>
-        <button type="button" class="say" data-n="${n}" aria-label="Play: ${esc(nl)}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-        </button>
         <span class="nl" lang="nl">${esc(nl)}</span>
         <span class="say-it">${esc(say)}</span>
         <span class="en">${esc(en)}</span>
       </li>`).join('');
-    if (synth) {
-      pickVoice();
-      synth.addEventListener?.('voiceschanged', pickVoice);
-    } else {
-      list.classList.add('no-voice');
-      const note = document.querySelector('[data-voice-note]');
-      if (note) note.hidden = false;
-    }
-    list.addEventListener('click', e => {
-      const b = e.target.closest('.say');
-      if (!b || !synth || !voice) return;
-      synth.cancel();
-      const u = new SpeechSynthesisUtterance(PHRASES[+b.dataset.n][0]);
-      u.voice = voice; u.lang = voice.lang; u.rate = 0.85;
-      list.querySelectorAll('.say.playing').forEach(x => x.classList.remove('playing'));
-      b.classList.add('playing');
-      u.onend = u.onerror = () => b.classList.remove('playing');
-      synth.speak(u);
-    });
   }
 }
