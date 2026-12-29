@@ -141,8 +141,9 @@ def root_page(fname, title, desc, body, base_tag=False):
     P = ""
     hdr = localize(header, P="", blog_href="blog/")
     ftr = localize(footer, P="", blog_href="blog/")
-    extra = f'\n<base href="{BASE}">' if base_tag else ""
-    h = head(title, desc, BASE + "assets/social-card.jpg", P="", extra=extra).replace(header_b, hdr)
+    h = head(title, desc, BASE + "assets/social-card.jpg", P="").replace(header_b, hdr)
+    if base_tag:
+        h = h.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<base href="{BASE}">', 1)
     open(SITE + fname, "w", encoding="utf-8").write(h + body + tail(P="", footer=ftr))
 
 root_page("privacy.html", "Privacy and accessibility | East West Expat Services",
